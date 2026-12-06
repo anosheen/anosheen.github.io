@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alishba Nosheen | Data Science Portfolio</title>
+<meta name="description" content="Data science and analytics portfolio of Alishba Nosheen, Computing Science student at the University of Alberta: credit risk modeling, A/B testing and uplift modeling, and e-commerce analytics with Python, SQL and Tableau.">
+<!-- Fonts: titles use Helvetica Neue (built into Apple devices; Inter Tight is the close match elsewhere),
+     body text uses DM Sans, accents use IBM Plex Mono -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
+<style>
+  /* ===== Palette: only these four colours ===== */
+  :root {
+    --pink: #F7A1C4;
+    --lime: #DFFF65;
+    --black: #000000;
+    --white: #FFFFFF;
+    --ink-2: rgba(0,0,0,.66);
+    --ink-3: rgba(0,0,0,.48);
+    --line: rgba(0,0,0,.14);
+    --display: "Helvetica Neue", Helvetica, "Inter Tight", Arial, sans-serif;
+    --body: "DM Sans", "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--white); color: var(--black); font-family: var(--body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  ::selection { background: var(--lime); }
+  :focus-visible { outline: 2px solid var(--black); outline-offset: 3px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+  .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--lime); padding: 8px 12px; z-index: 100; }
+  .skip:focus { left: 8px; }
+
+  /* ===== Nav ===== */
+  .nav { position: absolute; top: 0; left: 0; right: 0; z-index: 5; }
+  .nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+  .brand { font-family: var(--display); font-weight: 500; font-size: 17px; text-decoration: none; letter-spacing: -.01em; }
+  .nav ul { display: flex; gap: 28px; list-style: none; }
+  .nav a.l { text-decoration: none; font-family: var(--display); font-size: 15px; position: relative; }
+  .nav a.l::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -3px; height: 1.5px; background: var(--black); transition: right .25s; }
+  .nav a.l:hover::after { right: 0; }
+
+  /* ===== Hero ===== */
+  .hero { position: relative; background-color: var(--pink); min-height: 100vh; min-height: 100svh; overflow: hidden; isolation: isolate; }
+  /* grain: two layers of SVG noise multiplied onto the pink so it reads like printed paper */
+  .hero::before, .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+  .hero::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: .26; mix-blend-mode: multiply;
+  }
+  .hero::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+    opacity: .28; mix-blend-mode: soft-light;
+  }
+  #ascii { position: absolute; z-index: 1; right: 0; top: 64px; bottom: 0; width: 56%; height: calc(100% - 64px); pointer-events: none; }
+  .hero .hero-in { position: relative; z-index: 2; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding-top: 128px; padding-bottom: 40px; }
+  .hero .kicker { margin-bottom: 22px; }
+  .hero h1 { font-family: var(--display); font-weight: 500; font-size: clamp(56px, 9.2vw, 148px); line-height: .9; letter-spacing: -.045em; max-width: 8.5ch; }
+  .hero-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-top: 48px; }
+  .hero-meta { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; line-height: 1.8; }
+  .hero-box { background: var(--lime); width: min(420px, 100%); padding: 22px 22px 20px; border: 1px solid var(--black); }
+  .hero-box p { font-size: 16px; line-height: 1.5; margin-bottom: 16px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--body); font-weight: 500; font-size: 14px; text-decoration: none; padding: 10px 16px; border: 1px solid var(--black); border-radius: 999px; transition: background .2s, color .2s; }
+  .btn .ar { display: inline-block; transition: transform .2s; }
+  .btn:hover .ar { transform: translate(2px,-2px); }
+  .btn.fill { background: var(--black); color: var(--white); }
+  .btn.fill:hover { background: var(--white); color: var(--black); }
+  .btn.line:hover { background: var(--black); color: var(--lime); }
+
+  /* ===== Sections ===== */
+  section { padding: 120px 0; }
+  .sec-head { display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: baseline; margin-bottom: 56px; padding-top: 18px; border-top: 1px solid var(--black); }
+  .sec-head h2 { font-family: var(--display); font-weight: 500; font-size: clamp(40px, 6vw, 84px); line-height: .95; letter-spacing: -.04em; }
+
+  /* What I work with */
+  .lede { font-size: clamp(20px, 2.2vw, 27px); line-height: 1.45; max-width: 30ch; margin: 0 0 56px 252px; font-family: var(--display); letter-spacing: -.01em; max-width: 920px; }
+  .lime-panel { background: var(--lime); border: 1px solid var(--black); display: grid; grid-template-columns: repeat(4, 1fr); }
+  .lime-panel > div { padding: 30px 26px 34px; border-left: 1px solid var(--black); }
+  .lime-panel > div:first-child { border-left: 0; }
+  .lime-panel .mono { display: block; margin-bottom: 40px; }
+  .lime-panel h3 { font-family: var(--display); font-weight: 500; font-size: 24px; line-height: 1.1; letter-spacing: -.02em; margin-bottom: 12px; }
+  .lime-panel p { font-size: 15px; line-height: 1.5; }
+
+  /* ===== Project picker cards ===== */
+  .picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 40px; }
+  .pcard { position: relative; display: flex; flex-direction: column; text-decoration: none; background: var(--pink); border: 1px solid var(--black); padding: 18px 18px 16px; overflow: hidden; isolation: isolate; transition: transform .25s, box-shadow .25s; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+  .pcard::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .3; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .pcard:hover { transform: translateY(-4px); box-shadow: 6px 6px 0 var(--black); }
+  .pcard.active { box-shadow: 6px 6px 0 var(--black); }
+  .pcard .top { display: flex; justify-content: space-between; align-items: center; }
+  .pcard .state { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; background: var(--white); border: 1px solid var(--black); padding: 2px 7px; }
+  .pcard.active .state { background: var(--lime); }
+  .pcard pre { font-family: var(--mono); font-size: clamp(8px, .82vw, 11px); line-height: 1.2; margin: 22px 0 18px; height: 15.5em; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .pcard h3 { font-family: var(--display); font-weight: 600; font-size: clamp(30px, 3.2vw, 44px); line-height: 1; letter-spacing: -.04em; }
+  .pcard p { font-size: 15px; margin: 6px 0 16px; }
+  .pcard .go { align-self: flex-start; margin-top: auto; font-family: var(--body); font-weight: 500; font-size: 14px; background: var(--black); color: var(--white); border-radius: 999px; padding: 8px 14px; }
+  .pcard:hover .go, .pcard.active .go { background: var(--lime); color: var(--black); box-shadow: inset 0 0 0 1px var(--black); }
+  .pick-hint { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); margin: -20px 0 28px; }
+  /* with JavaScript on, only the chosen project is shown */
+  .js .proj { display: none; }
+  .js .proj.open { display: block; animation: rise .35s ease; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .proj-close { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; background: var(--white); border: 1px solid var(--black); padding: 4px 10px; cursor: pointer; }
+  .proj-close:hover { background: var(--lime); }
+  .no-js-hide { display: none; }
+  .js .no-js-hide { display: inline-block; }
+
+  /* ===== Projects ===== */
+  .proj { padding: 26px 0 72px; border-top: 1px solid var(--black); }
+  .proj + .proj { margin-top: 24px; }
+  .proj-head { display: flex; justify-content: space-between; gap: 16px; }
+  .proj-title { font-family: var(--display); font-weight: 500; font-size: clamp(64px, 11vw, 168px); line-height: .88; letter-spacing: -.055em; margin: 28px 0 14px -4px; }
+  .proj-sub { font-family: var(--display); font-size: clamp(20px, 2.2vw, 28px); letter-spacing: -.015em; margin-bottom: 48px; }
+  .proj-sub::before { content: "→ "; }
+  .proj-body { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: start; }
+  .proj.flip .proj-body { grid-template-columns: 7fr 5fr; }
+  .proj.flip .proj-text { order: 2; }
+  .desc { font-size: 17px; line-height: 1.65; margin-bottom: 26px; }
+  .stack { display: grid; grid-template-columns: 70px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 15px; margin-bottom: 26px; }
+  .stack .mono { color: var(--ink-3); padding-top: 3px; }
+  .links { display: flex; flex-direction: column; }
+  .links a { display: flex; justify-content: space-between; align-items: center; text-decoration: none; font-family: var(--display); font-weight: 500; font-size: 18px; padding: 12px 4px; border-bottom: 1px solid var(--black); transition: background .2s, padding .2s; }
+  .links a:first-child { border-top: 1px solid var(--black); }
+  .links a span { transition: transform .2s; }
+  .links a:hover { background: var(--lime); padding-left: 12px; }
+  .links a:hover span { transform: translate(3px,-3px); }
+  .feat { border: 1px solid var(--black); padding: 20px 20px 10px; background: var(--white); }
+  .feat figcaption, .chart figcaption { font-family: var(--display); font-weight: 500; font-size: 17px; letter-spacing: -.01em; margin-bottom: 10px; }
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 48px; }
+  .metrics .m { border: 1px solid var(--black); padding: 22px 22px 20px; transition: background .2s, transform .2s; }
+  .metrics .m:first-child { background: var(--pink); }
+  .metrics .m:hover { background: var(--lime); transform: translateY(-3px); }
+  .metrics b { display: block; font-family: var(--display); font-weight: 500; font-size: clamp(36px, 4.4vw, 60px); line-height: 1; letter-spacing: -.04em; margin-bottom: 10px; }
+  .metrics span { font-size: 14px; color: var(--ink-2); display: block; max-width: 30ch; }
+
+  details.more { margin-top: 40px; border-top: 1px solid var(--black); border-bottom: 1px solid var(--black); }
+  details.more summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 18px 4px; font-family: var(--display); font-weight: 500; font-size: 20px; transition: background .2s; }
+  details.more summary::-webkit-details-marker { display: none; }
+  details.more summary:hover { background: var(--lime); }
+  details.more .plus { font-family: var(--mono); font-size: 26px; transition: transform .25s; }
+  details.more[open] .plus { transform: rotate(45deg); }
+  .more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+  .chart { padding: 26px 26px 18px 0; border-bottom: 1px solid var(--line); }
+  .chart:nth-child(2n) { padding-left: 26px; padding-right: 0; border-left: 1px solid var(--line); }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .chart-link { display: flex; flex-direction: column; justify-content: center; }
+  .note { font-size: 13px; color: var(--ink-2); line-height: 1.5; margin-top: 8px; }
+  .tlink { margin-top: 14px; align-self: flex-start; font-family: var(--display); font-weight: 500; font-size: 16px; text-decoration: none; background: var(--lime); border: 1px solid var(--black); padding: 8px 14px; }
+  .tlink:hover { background: var(--black); color: var(--lime); }
+  svg text { font-family: var(--body); fill: var(--black); }
+  svg text.v { font-weight: 600; }
+  svg text.s { fill: rgba(0,0,0,.6); font-size: .88em; }
+  .kpis { display: grid; gap: 0; }
+  .kpis div { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .kpis dt { font-size: 14px; color: var(--ink-2); }
+  .kpis dd { font-family: var(--display); font-weight: 500; font-size: 30px; letter-spacing: -.03em; }
+
+  /* ===== Experience: compact timeline ===== */
+  .xp { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start; }
+  .timeline { border: 1px solid var(--black); padding: 30px 30px 14px; position: relative; }
+  .timeline ol { list-style: none; position: relative; }
+  .timeline ol::before { content: ""; position: absolute; left: 6px; top: 10px; bottom: 30px; width: 2px; background: var(--black); }
+  .ti { position: relative; padding-left: 34px; padding-bottom: 18px; }
+  .ti::before { content: ""; position: absolute; left: 0; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--white); border: 2px solid var(--black); transition: background .2s; }
+  .ti:hover::before, .ti[open]::before { background: var(--lime); }
+  .ti summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+  .ti summary::-webkit-details-marker { display: none; }
+  .ti h3 { font-family: var(--display); font-weight: 600; font-size: 21px; letter-spacing: -.02em; line-height: 1.2; }
+  .ti .meta { font-size: 15px; color: var(--ink-2); margin-top: 2px; }
+  .ti .meta a { text-decoration: underline; text-underline-offset: 3px; }
+  .ti .tog { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; border: 1px solid var(--black); padding: 3px 8px; white-space: nowrap; transition: background .2s; }
+  .ti summary:hover .tog { background: var(--lime); }
+  .ti[open] .tog .o { display: none; } .ti:not([open]) .tog .c { display: none; }
+  .ti ul { list-style: none; margin-top: 12px; padding: 14px 16px; background: rgba(247,161,196,.22); border-left: 2px solid var(--black); }
+  .ti li { position: relative; padding-left: 18px; font-size: 15px; line-height: 1.55; }
+  .ti li + li { margin-top: 6px; }
+  .ti li::before { content: "+"; position: absolute; left: 0; font-family: var(--mono); }
+  .xp-side { background: var(--lime); border: 1px solid var(--black); padding: 26px; }
+  .xp-side .mono { display: block; margin-bottom: 18px; }
+  .xp-side p.big { font-family: var(--display); font-weight: 600; font-size: 26px; line-height: 1.15; letter-spacing: -.02em; margin-bottom: 14px; }
+  .xp-side p { font-size: 15px; line-height: 1.55; }
+  .xp-side .btns { margin-top: 20px; }
+
+  /* ===== About ===== */
+  .about { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: stretch; }
+  .about-text { border: 1px solid var(--black); padding: 34px; }
+  .about-text p { font-size: 17px; line-height: 1.7; margin-bottom: 18px; }
+  .about-text p:first-child { font-family: var(--display); font-weight: 600; font-size: clamp(23px, 2.4vw, 30px); line-height: 1.25; letter-spacing: -.02em; }
+  .about-text p:first-child mark { background: var(--lime); padding: 0 4px; }
+  .about-side { display: grid; align-content: start; gap: 20px; }
+  .art-card { position: relative; background: var(--pink); border: 1px solid var(--black); padding: 24px 24px 18px; overflow: hidden; isolation: isolate; }
+  .art-card::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .3; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .art-card .bar { display: flex; justify-content: space-between; margin-bottom: 16px; }
+  .art-card pre { font-family: var(--mono); font-size: clamp(9px, 1.12vw, 14px); line-height: 1.15; overflow: hidden; }
+  .art-card pre .hl { background: var(--lime); }
+  .art-card .cap { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; margin-top: 12px; }
+  .facts { display: grid; grid-template-columns: 1fr; gap: 12px; align-content: start; }
+  .fact { border: 1px solid var(--black); padding: 16px 18px; background: var(--white); transition: background .2s; }
+  .fact:hover { background: var(--lime); }
+  .fact.wide { grid-column: auto; }
+  .fact .mono { display: block; margin-bottom: 6px; color: var(--ink-2); }
+  .fact b { font-family: var(--display); font-weight: 600; font-size: 18px; letter-spacing: -.01em; line-height: 1.3; display: block; }
+  .about .btns { margin-top: 6px; }
+
+  /* ===== Skills: card grid ===== */
+  .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; grid-auto-flow: dense; }
+  .scard { border: 1px solid var(--black); padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 14px; transition: background .2s; }
+  .scard:hover { background: rgba(247,161,196,.25); }
+  .scard.wide { grid-column: span 2; }
+  .scard.full { grid-column: 1 / -1; }
+  .scard .top { display: flex; justify-content: space-between; }
+  .scard h4 { font-family: var(--display); font-weight: 600; font-size: 20px; letter-spacing: -.02em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 13.5px; border: 1px solid var(--black); padding: 3px 10px; border-radius: 999px; background: var(--white); }
+  .scard:nth-child(1) { background: var(--lime); }
+  .scard:nth-child(1):hover { background: var(--lime); }
+
+  /* ===== Contact ===== */
+  .contact { background: var(--lime); padding: 110px 0 80px; border-top: 1px solid var(--black); }
+  .contact .sec-head { margin-bottom: 40px; }
+  .contact h2 { font-family: var(--display); font-weight: 500; font-size: clamp(64px, 12vw, 190px); line-height: .85; letter-spacing: -.055em; }
+  .contact-mail { display: inline-block; font-family: var(--display); font-weight: 500; font-size: clamp(26px, 4vw, 56px); letter-spacing: -.03em; text-decoration: none; border-bottom: 3px solid var(--black); margin: 40px 0 48px; transition: background .2s; }
+  .contact-mail:hover { background: var(--black); color: var(--lime); }
+  .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--black); }
+  .contact-grid div { padding: 18px 24px 0 0; }
+  .contact-grid div + div { padding-left: 24px; border-left: 1px solid var(--black); }
+  .contact-grid .mono { display: block; margin-bottom: 8px; }
+  .contact-grid a { font-family: var(--display); font-size: 20px; font-weight: 500; }
+  .contact-grid p { font-family: var(--display); font-size: 20px; line-height: 1.35; }
+  footer { padding: 26px 0; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 1000px) {
+    .sec-head, .job { grid-template-columns: 1fr; gap: 10px; }
+    .lede { margin-left: 0; }
+    .lime-panel { grid-template-columns: 1fr 1fr; }
+    .lime-panel > div:nth-child(3) { border-left: 0; }
+    .lime-panel > div:nth-child(n+3) { border-top: 1px solid var(--black); }
+    .proj-body, .proj.flip .proj-body { grid-template-columns: 1fr; gap: 36px; }
+    .picker { grid-template-columns: 1fr 1fr; }
+    .proj.flip .proj-text { order: 0; }
+    .about, .xp { grid-template-columns: 1fr; }
+    .skills { grid-template-columns: 1fr 1fr; }
+    #ascii { width: 100%; opacity: .4; }
+    .hero .hero-in { padding-top: 110px; }
+  }
+  @media (max-width: 700px) {
+    .wrap { padding: 0 20px; }
+    section { padding: 80px 0; }
+    .nav ul { gap: 14px; }
+    .nav li.opt { display: none; }
+    .lime-panel { grid-template-columns: 1fr; }
+    .picker { grid-template-columns: 1fr; }
+    .pcard pre { height: auto; font-size: 10px; }
+    .lime-panel > div { border-left: 0 !important; border-top: 1px solid var(--black); }
+    .lime-panel > div:first-child { border-top: 0; }
+    .lime-panel .mono { margin-bottom: 16px; }
+    .metrics, .contact-grid { grid-template-columns: 1fr; }
+    .contact-grid div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--black); }
+    .skills, .facts { grid-template-columns: 1fr; }
+    .scard.wide, .scard.full, .fact.wide { grid-column: auto; }
+    .timeline, .about-text { padding: 22px 18px 10px; }
+    .ti summary { flex-direction: column; gap: 6px; }
+    .more-grid { grid-template-columns: 1fr; }
+    .chart, .chart:nth-child(2n) { padding: 22px 0 16px; border-left: 0; }
+    .feat { padding: 14px 12px 6px; }
+  }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js");</script>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero" id="top">
+  <nav class="nav" aria-label="Main">
+    <div class="wrap">
+      <a href="#top" class="brand">Alishba Nosheen</a>
+      <ul>
+        <li><a class="l" href="#about">About me</a></li>
+        <li><a class="l" href="#projects">Projects</a></li>
+        <li><a class="l" href="#experience">Experience</a></li>
+        <li class="opt"><a class="l" href="#skills">Skills</a></li>
+        <li class="opt"><a class="l" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Animated ASCII scatterplot (decorative). Draws a static frame if the visitor prefers reduced motion. -->
+  <canvas id="ascii" aria-hidden="true"></canvas>
+
+  <div class="wrap hero-in">
+    <div>
+      <p class="mono kicker">Edmonton, Alberta — Open to relocation or remote</p>
+      <h1>Turning data into decisions.</h1>
+    </div>
+    <div class="hero-foot">
+      <p class="hero-meta">BSc Computing Science<br>University of Alberta<br>Expected graduation 2027</p>
+      <div class="hero-box">
+        <p>Computing Science student at the University of Alberta, open to data science and data analyst internships.</p>
+        <div class="btns">
+          <a href="#projects" class="btn fill">View Projects <span class="ar">↓</span></a>
+          <a href="#contact" class="btn line">Get in Touch <span class="ar">↗</span></a>
+          <a href="https://github.com/anosheen" class="btn line" target="_blank" rel="noopener">GitHub <span class="ar">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section id="work-with">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono">01 / What I work with</span><h2>What I work with</h2></div>
+    <p class="lede">I bridge the gap between data and decision-making. From uncovering patterns through exploratory analysis and statistical testing to building predictive models and interactive dashboards, I combine analytical thinking with technical expertise to transform complex data into meaningful, actionable insights.</p>
+    <div class="lime-panel">
+      <div><span class="mono">A / SQL</span><h3>SQL &amp; Databases</h3><p>Complex joins, CTEs, aggregation, relational data analysis</p></div>
+      <div><span class="mono">B / Stats</span><h3>Statistical Analysis</h3><p>Hypothesis testing, A/B experimentation, confidence intervals, statistical power</p></div>
+      <div><span class="mono">C / ML</span><h3>Machine Learning</h3><p>Predictive modeling, uplift estimation, model evaluation, explainability</p></div>
+      <div><span class="mono">D / Viz</span><h3>Data Visualization</h3><p>Interactive Tableau dashboards, KPI reporting, business insights</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" style="padding-top: 40px;">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono">02 / Selected work</span><h2>Projects</h2></div>
+    <p class="pick-hint no-js-hide">Choose a project to view it ↓</p><div class="picker"><a class="pcard" href="#creditiq" aria-controls="creditiq" aria-expanded="false"><div class="top"><span class="mono">01 / Credit risk</span><span class="state">Open</span></div><pre aria-hidden="true">          $$
+          $$
+    $$$$$$$$$$$$$$
+  $$$$    $$    $$$$
+ $$$      $$
+  $$$$    $$
+    $$$$$$$$$$$$$
+          $$    $$$$
+          $$      $$$
+  $$$$    $$    $$$$
+    $$$$$$$$$$$$$$
+          $$
+          $$
+</pre><h3>CreditIQ</h3><p>Predicting loan repayment difficulty</p><span class="go">View project →</span></a><a class="pcard" href="#experimentiq" aria-controls="experimentiq" aria-expanded="false"><div class="top"><span class="mono">02 / Experimentation</span><span class="state">Open</span></div><pre aria-hidden="true">                           ######
+                           ######
+                           ######
+               ######      ######
+               ######      ######
+   ######      ######      ######
+   ######      ######      ######
+   ######      ######      ######
+   ######      ######      ######
+   ######      ######      ######
+---------------------------------
+   none        women's     men's
+   0.573%      0.884%      1.253%</pre><h3>ExperimentIQ</h3><p>Measuring campaign effectiveness and customer uplift</p><span class="go">View project →</span></a><a class="pcard" href="#commerceiq" aria-controls="commerceiq" aria-expanded="false"><div class="top"><span class="mono">03 / E-commerce</span><span class="state">Open</span></div><pre aria-hidden="true">  ___
+     \
+      \__________________________
+       \  [##]  [##]  [##]  [##] /
+        \  [##]  [##]  [##]  [##]/
+         \______________________/
+          \
+           \___________________
+              (o)          (o)</pre><h3>CommerceIQ</h3><p>E-Commerce Revenue &amp; Customer Intelligence</p><span class="go">View project →</span></a></div>
+    <div id="project-view">
+    <article class="proj" id="creditiq">
+      <div class="proj-head">
+        <span class="mono">01</span>
+        <span class="mono cats">Machine learning · Credit risk <button class="proj-close no-js-hide" type="button" aria-label="Close CreditIQ">Close ×</button></span>
+      </div>
+      <h3 class="proj-title">CreditIQ</h3>
+      <p class="proj-sub">Predicting loan repayment difficulty</p>
+      <div class="proj-body">
+        <div class="proj-text">
+          <p class="desc">Developed a credit risk analysis pipeline using over 307,000 loan applications, combining financial feature engineering, exploratory analysis, and predictive modeling. Trained and compared Logistic Regression and Random Forest models, evaluating their ability to identify higher-risk applicants through ROC-AUC, precision-recall analysis, probability calibration, and risk segmentation.</p>
+          <p class="stack"><span class="mono">Stack</span>Python / pandas / scikit-learn / SQL / Tableau</p>
+          <div class="links"><a href="https://github.com/anosheen/CreditIQ" target="_blank" rel="noopener">GitHub repository <span aria-hidden="true">↗</span></a><a href="https://public.tableau.com/views/CreditIQCreditRiskPortfolioAnalytics/CreditIQModelPerformance" target="_blank" rel="noopener">Tableau: Model Performance <span aria-hidden="true">↗</span></a><a href="https://public.tableau.com/views/CreditIQCreditRiskPortfolioAnalytics/CreditIQLoanPortfolioRisk" target="_blank" rel="noopener">Tableau: Loan Portfolio Risk <span aria-hidden="true">↗</span></a><a href="https://github.com/anosheen/CreditIQ/blob/main/reports/business_insights_report.md" target="_blank" rel="noopener">Business report <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <figure class="feat">
+          <figcaption>Observed Repayment Difficulty by Predicted Risk Decile</figcaption>
+          <svg viewBox="0 0 640 330" role="img" aria-label="Observed repayment difficulty by predicted risk decile" style="font-size:13px"><line x1="44" y1="95.0" x2="630" y2="95.0" stroke="rgba(0,0,0,.08)"/><line x1="44" y1="160.0" x2="630" y2="160.0" stroke="rgba(0,0,0,.08)"/><line x1="44" y1="225.0" x2="630" y2="225.0" stroke="rgba(0,0,0,.08)"/><rect x="55.7" y="277.2" width="35.2" height="12.8" fill="#F7A1C4"/><text x="73.3" y="271.2" text-anchor="middle" class="v">1.45%</text><text x="73.3" y="310" text-anchor="middle">1</text><rect x="114.3" y="270.0" width="35.2" height="20.0" fill="#F7A1C4"/><text x="131.9" y="264.0" text-anchor="middle" class="v">2.26%</text><text x="131.9" y="310" text-anchor="middle">2</text><rect x="172.9" y="265.2" width="35.2" height="24.8" fill="#F7A1C4"/><text x="190.5" y="259.2" text-anchor="middle" class="v">2.81%</text><text x="190.5" y="310" text-anchor="middle">3</text><rect x="231.5" y="257.8" width="35.2" height="32.2" fill="#F7A1C4"/><text x="249.1" y="251.8" text-anchor="middle" class="v">3.64%</text><text x="249.1" y="310" text-anchor="middle">4</text><rect x="290.1" y="243.3" width="35.2" height="46.7" fill="#F7A1C4"/><text x="307.7" y="237.3" text-anchor="middle" class="v">5.28%</text><text x="307.7" y="310" text-anchor="middle">5</text><rect x="348.7" y="235.1" width="35.2" height="54.9" fill="#F7A1C4"/><text x="366.3" y="229.1" text-anchor="middle" class="v">6.21%</text><text x="366.3" y="310" text-anchor="middle">6</text><rect x="407.3" y="217.9" width="35.2" height="72.1" fill="#F7A1C4"/><text x="424.9" y="211.9" text-anchor="middle" class="v">8.15%</text><text x="424.9" y="310" text-anchor="middle">7</text><rect x="465.9" y="196.0" width="35.2" height="94.0" fill="#F7A1C4"/><text x="483.5" y="190.0" text-anchor="middle" class="v">10.63%</text><text x="483.5" y="310" text-anchor="middle">8</text><rect x="524.5" y="159.8" width="35.2" height="130.2" fill="#F7A1C4"/><text x="542.1" y="153.8" text-anchor="middle" class="v">14.72%</text><text x="542.1" y="310" text-anchor="middle">9</text><rect x="583.1" y="63.9" width="35.2" height="226.1" fill="#DFFF65" stroke="#000" stroke-width="1.2"/><text x="600.7" y="57.9" text-anchor="middle" class="v">25.57%</text><text x="600.7" y="310" text-anchor="middle">10</text><line x1="44" y1="290.0" x2="630" y2="290.0" stroke="#000"/><text transform="translate(14 160) rotate(-90)" text-anchor="middle" class="s">Observed difficulty rate (%)</text></svg>
+        </figure>
+      </div>
+      <div class="metrics"><div class="m"><b>307,511</b><span>loan applications</span></div><div class="m"><b>0.745</b><span>Random Forest ROC-AUC</span></div><div class="m"><b>17.6×</b><span>approximate difference in observed repayment-difficulty rate, highest vs lowest risk decile</span></div></div>
+      <details class="more">
+        <summary><span>Explore more visualizations</span><span class="plus" aria-hidden="true">+</span></summary>
+        <div class="more-grid"><figure class="chart"><figcaption>Model Comparison (ROC-AUC)</figcaption><svg viewBox="0 0 520 300" role="img" aria-label="" style="font-size:13px"><line x1="10" y1="87.5" x2="510" y2="87.5" stroke="rgba(0,0,0,.08)"/><line x1="10" y1="145.0" x2="510" y2="145.0" stroke="rgba(0,0,0,.08)"/><line x1="10" y1="202.5" x2="510" y2="202.5" stroke="rgba(0,0,0,.08)"/><rect x="60.0" y="62.1" width="150.0" height="197.9" fill="#F7A1C4"/><text x="135.0" y="56.1" text-anchor="middle" class="v">0.7371</text><text x="135.0" y="280" text-anchor="middle">Logistic Regression</text><rect x="310.0" y="60.0" width="150.0" height="200.0" fill="#DFFF65" stroke="#000" stroke-width="1.2"/><text x="385.0" y="54.0" text-anchor="middle" class="v">0.7450</text><text x="385.0" y="280" text-anchor="middle">Random Forest</text><line x1="10" y1="260.0" x2="510" y2="260.0" stroke="#000"/></svg></figure><figure class="chart"><figcaption>Top 10 Predictive Features (permutation importance)</figcaption><svg viewBox="0 0 520 340" role="img" aria-label="" style="font-size:13px"><text x="182" y="22.1" text-anchor="end">EXT_SOURCE_2</text><rect x="190.0" y="8.0" width="268.0" height="20.2" fill="#DFFF65" stroke="#000" stroke-width="1.2"/><text x="464.0" y="22.1" class="v">0.0604</text><text x="182" y="54.7" text-anchor="end">EXT_SOURCE_3</text><rect x="190.0" y="40.6" width="253.8" height="20.2" fill="#F7A1C4"/><text x="449.8" y="54.7" class="v">0.0572</text><text x="182" y="87.3" text-anchor="end">EXT_SOURCE_1</text><rect x="190.0" y="73.2" width="65.2" height="20.2" fill="#F7A1C4"/><text x="261.2" y="87.3" class="v">0.0147</text><text x="182" y="119.9" text-anchor="end">CREDIT_ANNUITY_RATIO</text><rect x="190.0" y="105.8" width="47.5" height="20.2" fill="#F7A1C4"/><text x="243.5" y="119.9" class="v">0.0107</text><text x="182" y="152.5" text-anchor="end">EMPLOYMENT_YEARS</text><rect x="190.0" y="138.4" width="39.0" height="20.2" fill="#F7A1C4"/><text x="235.0" y="152.5" class="v">0.0088</text><text x="182" y="185.1" text-anchor="end">NAME_CONTRACT_TYPE</text><rect x="190.0" y="171.0" width="31.1" height="20.2" fill="#F7A1C4"/><text x="227.1" y="185.1" class="v">0.0070</text><text x="182" y="217.7" text-anchor="end">NAME_EDUCATION_TYPE</text><rect x="190.0" y="203.6" width="29.7" height="20.2" fill="#F7A1C4"/><text x="225.7" y="217.7" class="v">0.0067</text><text x="182" y="250.3" text-anchor="end">AMT_GOODS_PRICE</text><rect x="190.0" y="236.2" width="28.0" height="20.2" fill="#F7A1C4"/><text x="224.0" y="250.3" class="v">0.0063</text><text x="182" y="282.9" text-anchor="end">NAME_INCOME_TYPE</text><rect x="190.0" y="268.8" width="16.9" height="20.2" fill="#F7A1C4"/><text x="212.9" y="282.9" class="v">0.0038</text><text x="182" y="315.5" text-anchor="end">AMT_ANNUITY</text><rect x="190.0" y="301.4" width="10.6" height="20.2" fill="#F7A1C4"/><text x="206.6" y="315.5" class="v">0.0024</text><line x1="190" y1="4" x2="190" y2="336" stroke="#000"/></svg></figure><figure class="chart chart-link"><figcaption>ROC Curve | Logistic Regression vs Random Forest</figcaption><p class="note">The full ROC curves for both models are in the interactive Model Performance dashboard.</p><a class="tlink" href="https://public.tableau.com/views/CreditIQCreditRiskPortfolioAnalytics/CreditIQModelPerformance" target="_blank" rel="noopener">Open Model Performance <span aria-hidden="true">↗</span></a></figure><figure class="chart"><figcaption>Loan Portfolio | Repayment Outcomes</figcaption><svg viewBox="0 0 520 300" role="img" aria-label="" style="font-size:13px"><line x1="10" y1="87.5" x2="510" y2="87.5" stroke="rgba(0,0,0,.08)"/><line x1="10" y1="145.0" x2="510" y2="145.0" stroke="rgba(0,0,0,.08)"/><line x1="10" y1="202.5" x2="510" y2="202.5" stroke="rgba(0,0,0,.08)"/><rect x="60.0" y="60.0" width="150.0" height="200.0" fill="#F7A1C4"/><text x="135.0" y="54.0" text-anchor="middle" class="v">282,686</text><text x="135.0" y="280" text-anchor="middle">No Repayment Difficulty</text><rect x="310.0" y="242.4" width="150.0" height="17.6" fill="#DFFF65" stroke="#000" stroke-width="1.2"/><text x="385.0" y="236.4" text-anchor="middle" class="v">24,825</text><text x="385.0" y="280" text-anchor="middle">Repayment Difficulty</text><line x1="10" y1="260.0" x2="510" y2="260.0" stroke="#000"/></svg></figure><figure class="chart"><figcaption>Repayment Risk by Income</figcaption><svg viewBox="0 0 520 300" role="img" aria-label="" style="font-size:13px"><line x1="10" y1="87.5" x2="510" y2="87.5" stroke="rgba(0,0,0,.08)"/><line x1="10" y1="145.0" x2="510" y2="145.0" stroke="rgba(0,0,0,.08)"/><line x1="10" y1="202.5" x2="510" y2="202.5" stroke="rgba(0,0,0,.08)"/><rect x="30.0" y="68.2" width="60.0" height="191.8" fill="#F7A1C4"/><text x="60.0" y="62.2" text-anchor="middle" class="v">8.20%</text><text x="60.0" y="280" text-anchor="middle">&lt;100K</text><rect x="130.0" y="60.0" width="60.0" height="200.0" fill="#DFFF65" stroke="#000" stroke-width="1.2"/><text x="160.0" y="54.0" text-anchor="middle" class="v">8.55%</text><text x="160.0" y="280" text-anchor="middle">100–200K</text><rect x="230.0" y="83.4" width="60.0" height="176.6" fill="#F7A1C4"/><text x="260.0" y="77.4" text-anchor="middle" class="v">7.55%</text><text x="260.0" y="280" text-anchor="middle">200–300K</text><rect x="330.0" y="119.2" width="60.0" height="140.8" fill="#F7A1C4"/><text x="360.0" y="113.2" text-anchor="middle" class="v">6.02%</text><text x="360.0" y="280" text-anchor="middle">300–500K</text><rect x="430.0" y="133.7" width="60.0" height="126.3" fill="#F7A1C4"/><text x="460.0" y="127.7" text-anchor="middle" class="v">5.40%</text><text x="460.0" y="280" text-anchor="middle">500K+</text><line x1="10" y1="260.0" x2="510" y2="260.0" stroke="#000"/></svg></figure><figure class="chart"><figcaption>Repayment Risk by Credit-to-Income Ratio</figcaption><svg viewBox="0 0 520 300" role="img" aria-label="" style="font-size:13px"><line x1="10" y1="87.5" x2="510" y2="87.5" stroke="rgba(0,0,0,.08)"/><line x1="10" y1="145.0" x2="510" y2="145.0" stroke="rgba(0,0,0,.08)"/><line x1="10" y1="202.5" x2="510" y2="202.5" stroke="rgba(0,0,0,.08)"/><rect x="30.0" y="110.3" width="60.0" height="149.7" fill="#F7A1C4"/><text x="60.0" y="104.3" text-anchor="middle" class="v">6.55%</text><text x="60.0" y="280" text-anchor="middle">&lt;1x</text><rect x="130.0" y="83.5" width="60.0" height="176.5" fill="#F7A1C4"/><text x="160.0" y="77.5" text-anchor="middle" class="v">7.72%</text><text x="160.0" y="280" text-anchor="middle">1x–2x</text><rect x="230.0" y="61.1" width="60.0" height="198.9" fill="#F7A1C4"/><text x="260.0" y="55.1" text-anchor="middle" class="v">8.70%</text><text x="260.0" y="280" text-anchor="middle">2x–3x</text><rect x="330.0" y="60.0" width="60.0" height="200.0" fill="#DFFF65" stroke="#000" stroke-width="1.2"/><text x="360.0" y="54.0" text-anchor="middle" class="v">8.75%</text><text x="360.0" y="280" text-anchor="middle">3x–5x</text><rect x="430.0" y="91.3" width="60.0" height="168.7" fill="#F7A1C4"/><text x="460.0" y="85.3" text-anchor="middle" class="v">7.38%</text><text x="460.0" y="280" text-anchor="middle">5x+</text><line x1="10" y1="260.0" x2="510" y2="260.0" stroke="#000"/></svg></figure><figure class="chart"><figcaption>Repayment Risk by Payment Burden</figcaption><svg viewBox="0 0 520 300" role="img" aria-label="" style="font-size:13px"><line x1="10" y1="87.5" x2="510" y2="87.5" stroke="rgba(0,0,0,.08)"/><line x1="10" y1="145.0" x2="510" y2="145.0" stroke="rgba(0,0,0,.08)"/><line x1="10" y1="202.5" x2="510" y2="202.5" stroke="rgba(0,0,0,.08)"/><rect x="30.0" y="94.2" width="60.0" height="165.8" fill="#F7A1C4"/><text x="60.0" y="88.2" text-anchor="middle" class="v">7.26%</text><text x="60.0" y="280" text-anchor="middle">&lt;10%</text><rect x="130.0" y="77.1" width="60.0" height="182.9" fill="#F7A1C4"/><text x="160.0" y="71.1" text-anchor="middle" class="v">8.01%</text><text x="160.0" y="280" text-anchor="middle">10–20%</text><rect x="230.0" y="60.0" width="60.0" height="200.0" fill="#DFFF65" stroke="#000" stroke-width="1.2"/><text x="260.0" y="54.0" text-anchor="middle" class="v">8.76%</text><text x="260.0" y="280" text-anchor="middle">20–30%</text><rect x="330.0" y="74.8" width="60.0" height="185.2" fill="#F7A1C4"/><text x="360.0" y="68.8" text-anchor="middle" class="v">8.11%</text><text x="360.0" y="280" text-anchor="middle">30–40%</text><rect x="430.0" y="71.2" width="60.0" height="188.8" fill="#F7A1C4"/><text x="460.0" y="65.2" text-anchor="middle" class="v">8.27%</text><text x="460.0" y="280" text-anchor="middle">40%+</text><line x1="10" y1="260.0" x2="510" y2="260.0" stroke="#000"/></svg></figure><figure class="chart"><figcaption>Repayment Risk by Age Group</figcaption><svg viewBox="0 0 520 300" role="img" aria-label="" style="font-size:13px"><line x1="10" y1="87.5" x2="510" y2="87.5" stroke="rgba(0,0,0,.08)"/><line x1="10" y1="145.0" x2="510" y2="145.0" stroke="rgba(0,0,0,.08)"/><line x1="10" y1="202.5" x2="510" y2="202.5" stroke="rgba(0,0,0,.08)"/><rect x="30.0" y="60.0" width="60.0" height="200.0" fill="#DFFF65" stroke="#000" stroke-width="1.2"/><text x="60.0" y="54.0" text-anchor="middle" class="v">11.44%</text><text x="60.0" y="280" text-anchor="middle">Under 30</text><rect x="130.0" y="92.3" width="60.0" height="167.7" fill="#F7A1C4"/><text x="160.0" y="86.3" text-anchor="middle" class="v">9.59%</text><text x="160.0" y="280" text-anchor="middle">30–39</text><rect x="230.0" y="126.4" width="60.0" height="133.6" fill="#F7A1C4"/><text x="260.0" y="120.4" text-anchor="middle" class="v">7.64%</text><text x="260.0" y="280" text-anchor="middle">40–49</text><rect x="330.0" y="153.0" width="60.0" height="107.0" fill="#F7A1C4"/><text x="360.0" y="147.0" text-anchor="middle" class="v">6.12%</text><text x="360.0" y="280" text-anchor="middle">50–59</text><rect x="430.0" y="174.0" width="60.0" height="86.0" fill="#F7A1C4"/><text x="460.0" y="168.0" text-anchor="middle" class="v">4.92%</text><text x="460.0" y="280" text-anchor="middle">60+</text><line x1="10" y1="260.0" x2="510" y2="260.0" stroke="#000"/></svg></figure></div>
+      </details>
+    </article>
+    <article class="proj flip" id="experimentiq">
+      <div class="proj-head">
+        <span class="mono">02</span>
+        <span class="mono cats">Statistics · Experimentation <button class="proj-close no-js-hide" type="button" aria-label="Close ExperimentIQ">Close ×</button></span>
+      </div>
+      <h3 class="proj-title">ExperimentIQ</h3>
+      <p class="proj-sub">Measuring campaign effectiveness and customer uplift</p>
+      <div class="proj-body">
+        <div class="proj-text">
+          <p class="desc">Analyzed a randomized marketing experiment involving 64,000 customers to measure how email campaigns influence purchasing behavior. Applied hypothesis testing, confidence intervals, and bootstrapping to evaluate campaign performance, then developed an uplift model to explore differences in treatment response across customer segments and assess opportunities for more targeted marketing.</p>
+          <p class="stack"><span class="mono">Stack</span>Python / SciPy / statsmodels / scikit-learn / Tableau</p>
+          <div class="links"><a href="https://github.com/anosheen/ExperimentIQ" target="_blank" rel="noopener">GitHub repository <span aria-hidden="true">↗</span></a><a href="https://public.tableau.com/app/profile/alishba.nosheen/viz/ExperimentIQMarketingExperimentationCustomerUplift/ExperimentIQCampaignPerformance" target="_blank" rel="noopener">Tableau: Campaign Performance <span aria-hidden="true">↗</span></a><a href="https://github.com/anosheen/ExperimentIQ/blob/main/reports/business_insights.md" target="_blank" rel="noopener">Business report <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <figure class="feat">
+          <figcaption>Purchase Conversion Rate by Email Campaign</figcaption>
+          <svg viewBox="0 0 640 330" role="img" aria-label="Purchase conversion rate by email campaign" style="font-size:13px"><line x1="44" y1="95.0" x2="630" y2="95.0" stroke="rgba(0,0,0,.08)"/><line x1="44" y1="160.0" x2="630" y2="160.0" stroke="rgba(0,0,0,.08)"/><line x1="44" y1="225.0" x2="630" y2="225.0" stroke="rgba(0,0,0,.08)"/><rect x="83.1" y="186.6" width="117.2" height="103.4" fill="#F7A1C4"/><text x="141.7" y="180.6" text-anchor="middle" class="v">0.573%</text><text x="141.7" y="310" text-anchor="middle">No E-Mail (control)</text><rect x="278.4" y="130.5" width="117.2" height="159.5" fill="#F7A1C4"/><text x="337.0" y="124.5" text-anchor="middle" class="v">0.884%</text><text x="337.0" y="310" text-anchor="middle">Womens E-Mail</text><rect x="473.7" y="63.9" width="117.2" height="226.1" fill="#DFFF65" stroke="#000" stroke-width="1.2"/><text x="532.3" y="57.9" text-anchor="middle" class="v">1.253%</text><text x="532.3" y="310" text-anchor="middle">Mens E-Mail</text><line x1="44" y1="290.0" x2="630" y2="290.0" stroke="#000"/><text transform="translate(14 160) rotate(-90)" text-anchor="middle" class="s">Conversion rate (%)</text></svg>
+        </figure>
+      </div>
+      <div class="metrics"><div class="m"><b>64,000</b><span>customers in a randomized experiment</span></div><div class="m"><b>+119%</b><span>approximate relative conversion lift, Men's Email vs no email</span></div><div class="m"><b>+1.21 pp</b><span>observed uplift in the top-ranked customer segment</span></div></div>
+      <details class="more">
+        <summary><span>Explore more visualizations</span><span class="plus" aria-hidden="true">+</span></summary>
+        <div class="more-grid"><figure class="chart"><figcaption>Conversion Lift by Campaign</figcaption><svg viewBox="0 0 520 300" role="img" aria-label="" style="font-size:13px"><line x1="10" y1="87.5" x2="510" y2="87.5" stroke="rgba(0,0,0,.08)"/><line x1="10" y1="145.0" x2="510" y2="145.0" stroke="rgba(0,0,0,.08)"/><line x1="10" y1="202.5" x2="510" y2="202.5" stroke="rgba(0,0,0,.08)"/><rect x="60.0" y="60.0" width="150.0" height="200.0" fill="#DFFF65" stroke="#000" stroke-width="1.2"/><text x="135.0" y="54.0" text-anchor="middle" class="v">0.6805 pp</text><text x="135.0" y="280" text-anchor="middle">Mens E-Mail</text><rect x="310.0" y="168.6" width="150.0" height="91.4" fill="#F7A1C4"/><text x="385.0" y="162.6" text-anchor="middle" class="v">0.3111 pp</text><text x="385.0" y="280" text-anchor="middle">Womens E-Mail</text><line x1="10" y1="260.0" x2="510" y2="260.0" stroke="#000"/></svg></figure><figure class="chart"><figcaption>Conversion Lift – 95% Confidence Intervals</figcaption><svg viewBox="0 0 520 300" role="img" aria-label="" style="font-size:13px"><line x1="120.0" y1="34" x2="120.0" y2="254" stroke="rgba(0,0,0,.08)"/><text x="120.0" y="270" text-anchor="middle">0</text><line x1="215.0" y1="34" x2="215.0" y2="254" stroke="rgba(0,0,0,.08)"/><text x="215.0" y="270" text-anchor="middle">0.25</text><line x1="310.0" y1="34" x2="310.0" y2="254" stroke="rgba(0,0,0,.08)"/><text x="310.0" y="270" text-anchor="middle">0.5</text><line x1="405.0" y1="34" x2="405.0" y2="254" stroke="rgba(0,0,0,.08)"/><text x="405.0" y="270" text-anchor="middle">0.75</text><line x1="500.0" y1="34" x2="500.0" y2="254" stroke="rgba(0,0,0,.08)"/><text x="500.0" y="270" text-anchor="middle">1</text><line x1="120.0" y1="34" x2="120.0" y2="254" stroke="#000"/><text x="110" y="84" text-anchor="end">Mens E-Mail</text><rect x="310.5" y="72" width="137.8" height="16" fill="#F7A1C4"/><rect x="374.6" y="68" width="8" height="24" fill="#DFFF65" stroke="#000" stroke-width="1.2"/><text x="378.6" y="63" text-anchor="middle" class="v">0.6805</text><text x="310.5" y="105" text-anchor="middle" class="s">0.5014</text><text x="448.4" y="105" text-anchor="middle" class="s">0.8641</text><text x="110" y="170" text-anchor="end">Womens E-Mail</text><rect x="177.1" y="158" width="123.2" height="16" fill="#F7A1C4"/><rect x="234.2" y="154" width="8" height="24" fill="#DFFF65" stroke="#000" stroke-width="1.2"/><text x="238.2" y="149" text-anchor="middle" class="v">0.3111</text><text x="177.1" y="191" text-anchor="middle" class="s">0.1502</text><text x="300.3" y="191" text-anchor="middle" class="s">0.4745</text><text x="310.0" y="292" text-anchor="middle" class="s">Conversion lift (percentage points)</text></svg></figure><figure class="chart"><figcaption>Observed Uplift by Customer Group</figcaption><svg viewBox="0 0 520 300" role="img" aria-label="" style="font-size:13px"><line x1="10" y1="87.5" x2="510" y2="87.5" stroke="rgba(0,0,0,.08)"/><line x1="10" y1="145.0" x2="510" y2="145.0" stroke="rgba(0,0,0,.08)"/><line x1="10" y1="202.5" x2="510" y2="202.5" stroke="rgba(0,0,0,.08)"/><rect x="30.0" y="157.2" width="60.0" height="61.9" fill="#F7A1C4"/><text x="60.0" y="151.2" text-anchor="middle" class="v">+0.456</text><text x="60.0" y="280" text-anchor="middle">Group 1</text><rect x="130.0" y="219.1" width="60.0" height="31.5" fill="#F7A1C4"/><text x="160.0" y="265.6" text-anchor="middle" class="v">-0.232</text><text x="160.0" y="280" text-anchor="middle">Group 2</text><rect x="230.0" y="140.2" width="60.0" height="78.9" fill="#F7A1C4"/><text x="260.0" y="134.2" text-anchor="middle" class="v">+0.581</text><text x="260.0" y="280" text-anchor="middle">Group 3</text><rect x="330.0" y="150.8" width="60.0" height="68.3" fill="#F7A1C4"/><text x="360.0" y="144.8" text-anchor="middle" class="v">+0.503</text><text x="360.0" y="280" text-anchor="middle">Group 4</text><rect x="430.0" y="54.7" width="60.0" height="164.4" fill="#DFFF65" stroke="#000" stroke-width="1.2"/><text x="460.0" y="48.7" text-anchor="middle" class="v">+1.211</text><text x="460.0" y="280" text-anchor="middle">Group 5</text><line x1="10" y1="219.1" x2="510" y2="219.1" stroke="#000"/></svg><p class="note">Test-set customers grouped by the model's predicted uplift (1 = lowest, 5 = highest). Values are observed conversion differences between email and control within each group, not proven individual causal effects.</p></figure><figure class="chart chart-link"><figcaption>Qini Curve – Model vs Random</figcaption><p class="note">The Qini curve comparing uplift-based targeting with random targeting is in the interactive dashboard.</p><a class="tlink" href="https://public.tableau.com/app/profile/alishba.nosheen/viz/ExperimentIQMarketingExperimentationCustomerUplift/ExperimentIQCampaignPerformance" target="_blank" rel="noopener">Open Campaign Performance <span aria-hidden="true">↗</span></a></figure></div>
+      </details>
+    </article>
+    <article class="proj" id="commerceiq">
+      <div class="proj-head">
+        <span class="mono">03</span>
+        <span class="mono cats">SQL · Business analytics <button class="proj-close no-js-hide" type="button" aria-label="Close CommerceIQ">Close ×</button></span>
+      </div>
+      <h3 class="proj-title">CommerceIQ</h3>
+      <p class="proj-sub">E-Commerce Revenue &amp; Customer Intelligence</p>
+      <div class="proj-body">
+        <div class="proj-text">
+          <p class="desc">Built an end-to-end e-commerce analytics project using Python, SQL, and Tableau to investigate revenue performance, customer purchasing behavior, and delivery satisfaction. Analyzed transactional data across nine relational datasets, developed business performance metrics, and identified opportunities for improving customer retention and delivery reliability through interactive dashboards.</p>
+          <p class="stack"><span class="mono">Stack</span>Python / pandas / SQL / SQLite / Tableau</p>
+          <div class="links"><a href="https://github.com/anosheen/CommerceIQ" target="_blank" rel="noopener">GitHub repository <span aria-hidden="true">↗</span></a><a href="https://public.tableau.com/views/CommerceIQ/DeliveryCustomerSatisfaction" target="_blank" rel="noopener">Tableau dashboards <span aria-hidden="true">↗</span></a><a href="https://github.com/anosheen/CommerceIQ/blob/main/reports/business_insights.md" target="_blank" rel="noopener">Business report <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <figure class="feat">
+          <figcaption>Negative Review Rate by Delivery Status</figcaption>
+          <svg viewBox="0 0 640 330" role="img" aria-label="Negative review rate by delivery status" style="font-size:13px"><line x1="44" y1="95.0" x2="630" y2="95.0" stroke="rgba(0,0,0,.08)"/><line x1="44" y1="160.0" x2="630" y2="160.0" stroke="rgba(0,0,0,.08)"/><line x1="44" y1="225.0" x2="630" y2="225.0" stroke="rgba(0,0,0,.08)"/><rect x="102.6" y="63.9" width="175.8" height="226.1" fill="#DFFF65" stroke="#000" stroke-width="1.2"/><text x="190.5" y="57.9" text-anchor="middle" class="v">53.99%</text><text x="190.5" y="310" text-anchor="middle">Late</text><rect x="395.6" y="251.5" width="175.8" height="38.5" fill="#F7A1C4"/><text x="483.5" y="245.5" text-anchor="middle" class="v">9.19%</text><text x="483.5" y="310" text-anchor="middle">On Time</text><line x1="44" y1="290.0" x2="630" y2="290.0" stroke="#000"/><text transform="translate(14 160) rotate(-90)" text-anchor="middle" class="s">Negative review rate (%)</text></svg>
+        </figure>
+      </div>
+      <div class="metrics"><div class="m"><b>R$15.4M</b><span>approximate delivered-order value</span></div><div class="m"><b>3.0%</b><span>observed repeat purchase rate</span></div><div class="m"><b>53.99% vs 9.19%</b><span>negative review rate, late vs on-time deliveries</span></div></div>
+      <details class="more">
+        <summary><span>Explore more visualizations</span><span class="plus" aria-hidden="true">+</span></summary>
+        <div class="more-grid"><figure class="chart"><figcaption>Delivery – Average Review Score</figcaption><svg viewBox="0 0 520 300" role="img" aria-label="" style="font-size:13px"><line x1="10" y1="87.5" x2="510" y2="87.5" stroke="rgba(0,0,0,.08)"/><line x1="10" y1="145.0" x2="510" y2="145.0" stroke="rgba(0,0,0,.08)"/><line x1="10" y1="202.5" x2="510" y2="202.5" stroke="rgba(0,0,0,.08)"/><rect x="60.0" y="140.2" width="150.0" height="119.8" fill="#DFFF65" stroke="#000" stroke-width="1.2"/><text x="135.0" y="134.2" text-anchor="middle" class="v">2.57 / 5</text><text x="135.0" y="280" text-anchor="middle">Late</text><rect x="310.0" y="60.0" width="150.0" height="200.0" fill="#F7A1C4"/><text x="385.0" y="54.0" text-anchor="middle" class="v">4.29 / 5</text><text x="385.0" y="280" text-anchor="middle">On Time</text><line x1="10" y1="260.0" x2="510" y2="260.0" stroke="#000"/></svg></figure><figure class="chart"><figcaption>Customer Intelligence</figcaption><dl class="kpis"><div><dt>Unique customers</dt><dd>93,358</dd></div><div><dt>Repeat customers</dt><dd>2,801</dd></div><div><dt>Repeat rate</dt><dd>3.00%</dd></div></dl></figure><figure class="chart"><figcaption>One-Time vs. Repeat Customers</figcaption><svg viewBox="0 0 520 300" role="img" aria-label="" style="font-size:13px"><line x1="10" y1="87.5" x2="510" y2="87.5" stroke="rgba(0,0,0,.08)"/><line x1="10" y1="145.0" x2="510" y2="145.0" stroke="rgba(0,0,0,.08)"/><line x1="10" y1="202.5" x2="510" y2="202.5" stroke="rgba(0,0,0,.08)"/><rect x="60.0" y="60.0" width="150.0" height="200.0" fill="#F7A1C4"/><text x="135.0" y="54.0" text-anchor="middle" class="v">90,557</text><text x="135.0" y="280" text-anchor="middle">One-Time</text><rect x="310.0" y="253.8" width="150.0" height="6.2" fill="#DFFF65" stroke="#000" stroke-width="1.2"/><text x="385.0" y="247.8" text-anchor="middle" class="v">2,801</text><text x="385.0" y="280" text-anchor="middle">Repeat</text><line x1="10" y1="260.0" x2="510" y2="260.0" stroke="#000"/></svg></figure><figure class="chart"><figcaption>Revenue Performance</figcaption><dl class="kpis"><div><dt>Delivered-order value, incl. freight</dt><dd>R$15.42M</dd></div><div><dt>Delivered orders</dt><dd>96,478</dd></div><div><dt>Average delivered-order value</dt><dd>R$159.83</dd></div></dl></figure><figure class="chart"><figcaption>Leading Product Categories by Merchandise Value</figcaption><svg viewBox="0 0 520 150" role="img" aria-label="" style="font-size:13px"><text x="122" y="33.1" text-anchor="end">health_beauty</text><rect x="130.0" y="8.0" width="328.0" height="42.2" fill="#DFFF65" stroke="#000" stroke-width="1.2"/><text x="464.0" y="33.1" class="v">R$1.23M</text><text x="122" y="101.1" text-anchor="end">watches_gifts</text><rect x="130.0" y="76.0" width="310.2" height="42.2" fill="#F7A1C4"/><text x="446.2" y="101.1" class="v">R$1.17M</text><line x1="130" y1="4" x2="130" y2="146" stroke="#000"/></svg></figure><figure class="chart chart-link"><figcaption>Monthly Order Value and Top 10 Categories</figcaption><p class="note">The monthly revenue trend and the full top-10 category ranking are in the interactive dashboards.</p><a class="tlink" href="https://public.tableau.com/views/CommerceIQ/DeliveryCustomerSatisfaction" target="_blank" rel="noopener">Open CommerceIQ dashboards <span aria-hidden="true">↗</span></a></figure></div>
+      </details>
+    </article></div>
+  </div>
+</section>
+
+<section id="experience" style="padding-top: 40px;">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono">03 / Experience</span><h2>Experience</h2></div>
+    <div class="xp">
+      <div class="timeline">
+        <ol>
+          <li><details class="ti">
+            <summary><div><h3>Web Developer &amp; UI Designer</h3><p class="meta">AmoreCare Corp · Jun 2026 – Present</p></div><span class="tog"><span class="o">Details +</span><span class="c">Close –</span></span></summary>
+            <ul>
+              <li>Designed and built a responsive company website using React, HTML, CSS, and Django, starting from Figma wireframes and prototypes.</li>
+              <li>Implemented on-page SEO with semantic HTML, metadata optimization, and descriptive alt text, and maintain the site through bug fixes, performance improvements, and UI revisions.</li>
+            </ul>
+          </details></li>
+          <li><details class="ti">
+            <summary><div><h3>Software Development Intern</h3><p class="meta">Aro Robotics Systems · Apr 2025 – Aug 2025</p></div><span class="tog"><span class="o">Details +</span><span class="c">Close –</span></span></summary>
+            <ul>
+              <li>Developed <em>PicoAnalyze</em>, a scientific data analysis and visualization desktop application, using C#, .NET Windows Forms, and Visual Studio.</li>
+              <li>Integrated the C# frontend with a Python backend, using NumPy, pandas, and Matplotlib for numerical computation, data processing, and visualization.</li>
+              <li>Implemented input validation, debugged application functionality, and collaborated with developers and researchers to improve usability and reliability.</li>
+            </ul>
+          </details></li>
+        </ol>
+      </div>
+      <aside class="xp-side">
+        <span class="mono">Currently</span>
+        <p class="big">Building internal tools for Blueprint UAlberta</p>
+        <p>Developing internal tools for UofA Blueprint, a student organization that builds software solutions for local nonprofits.</p>
+        <div class="btns"><a class="btn fill" href="https://uofablueprint.com/" target="_blank" rel="noopener">Visit UofA Blueprint <span class="ar">↗</span></a></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="padding-top: 40px;">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono">04 / About</span><h2>About me</h2></div>
+    <div class="about">
+      <div class="about-text">
+        <!-- EDIT: to add a photo later, place it here: <img src="photo.jpg" alt="Alishba Nosheen"> -->
+        <p>I'm a Computing Science student at the University of Alberta, graduating in 2027, with a growing interest in <mark>data science and analytics</mark>.</p>
+        <p>What draws me to this field is the opportunity to turn complex information into meaningful insights. Through my personal projects, I've explored real-world questions across finance, marketing, and e-commerce while developing my skills in Python, SQL, statistical analysis, machine learning, and data visualization. More importantly, these projects have taught me to look beyond the numbers, think critically about my findings, and consider how they can inform real decisions.</p>
+        <p>My background in software development has also shaped how I approach problem-solving. At Aro Robotics Systems, I contributed to the development of a scientific data analysis application, and at AmoreCare, I've worked on developing and maintaining the company's website. I'm also currently developing internal tools with UofA Blueprint, a student organization that builds software solutions for local nonprofits. These experiences have strengthened my technical foundation and taught me the importance of collaboration, adaptability, and continuous learning.</p>
+        <p>I'm currently seeking opportunities in data science and analytics where I can apply my technical skills, continue learning, and contribute to projects that make a meaningful impact.</p>
+        <div class="btns">
+          <a class="btn fill" href="mailto:anosheen@ualberta.ca">Email me <span class="ar">↗</span></a>
+          <a class="btn line" href="https://github.com/anosheen" target="_blank" rel="noopener">GitHub <span class="ar">↗</span></a>
+        </div>
+      </div>
+      <div class="about-side">
+        <div class="facts">
+          <div class="fact wide"><span class="mono">Education</span><b>BSc Computing Science, University of Alberta · Expected graduation 2027</b></div>
+          <div class="fact"><span class="mono">Location</span><b>Edmonton, AB · open to relocation and remote</b></div>
+          <div class="fact"><span class="mono">Looking for</span><b>Data science and data analyst internships</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" style="padding-top: 40px;">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono">05 / Skills</span><h2>Skills</h2></div>
+    <div class="skills"><div class="scard"><div class="top"><span class="mono">01</span></div><h4>Languages</h4><div class="chips"><span class=chip>Python</span><span class=chip>SQL</span><span class=chip>R</span></div></div><div class="scard wide"><div class="top"><span class="mono">02</span></div><h4>Data &amp; ML libraries</h4><div class="chips"><span class=chip>pandas</span><span class=chip>NumPy</span><span class=chip>scikit-learn</span><span class=chip>statsmodels</span><span class=chip>SciPy</span><span class=chip>Matplotlib</span></div></div><div class="scard wide"><div class="top"><span class="mono">03</span></div><h4>Statistics &amp; modeling</h4><div class="chips"><span class=chip>A/B testing</span><span class=chip>Hypothesis testing</span><span class=chip>Confidence intervals</span><span class=chip>Power analysis</span><span class=chip>Classification</span><span class=chip>Uplift modeling</span><span class=chip>Model evaluation</span></div></div><div class="scard"><div class="top"><span class="mono">04</span></div><h4>Databases</h4><div class="chips"><span class=chip>SQLite</span><span class=chip>PostgreSQL</span><span class=chip>MongoDB</span></div></div><div class="scard"><div class="top"><span class="mono">05</span></div><h4>Visualization &amp; BI</h4><div class="chips"><span class=chip>Tableau</span><span class=chip>Matplotlib</span></div></div><div class="scard"><div class="top"><span class="mono">06</span></div><h4>Tools</h4><div class="chips"><span class=chip>Git &amp; GitHub</span><span class=chip>Jupyter</span><span class=chip>DBeaver</span><span class=chip>FastAPI</span><span class=chip>REST APIs</span></div></div><div class="scard full"><div class="top"><span class="mono">07</span></div><h4>Also experienced with</h4><div class="chips"><span class=chip>Java</span><span class=chip>C#</span><span class=chip>JavaScript</span><span class=chip>React</span><span class=chip>Django</span></div></div></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head" style="border-color: var(--black);"><span class="mono">06 / Contact</span><h2>Let's talk.</h2></div>
+    <a class="contact-mail" href="mailto:anosheen@ualberta.ca">anosheen@ualberta.ca</a>
+    <div class="contact-grid">
+      <div><span class="mono">GitHub</span><a href="https://github.com/anosheen" target="_blank" rel="noopener">github.com/anosheen ↗</a></div>
+      <div><span class="mono">Location</span><p>Edmonton, AB<br>Open to relocation and remote</p></div>
+      <div><span class="mono">Availability</span><p>Open to data science and data analyst internships</p></div>
+      <!-- EDIT: add LinkedIn / Resume here when you have them, e.g.
+      <div><span class="mono">LinkedIn</span><a href="https://www.linkedin.com/in/YOUR-HANDLE">linkedin.com/in/YOUR-HANDLE ↗</a></div> -->
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap mono">
+    <span>© <span id="yr">2026</span> Alishba Nosheen</span>
+    <a href="#top" style="text-decoration:none">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+/* ===== Project picker: click a card to open that project ===== */
+(function () {
+  const cards = document.querySelectorAll(".pcard");
+  const projs = document.querySelectorAll(".proj");
+  function open(id, scroll) {
+    projs.forEach(p => p.classList.toggle("open", p.id === id));
+    cards.forEach(c => {
+      const on = c.getAttribute("href") === "#" + id;
+      c.classList.toggle("active", on);
+      c.setAttribute("aria-expanded", on);
+      c.querySelector(".state").textContent = on ? "Viewing" : "Open";
+    });
+    const el = document.getElementById(id);
+    if (el && scroll) el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  }
+  function closeAll() {
+    projs.forEach(p => p.classList.remove("open"));
+    cards.forEach(c => { c.classList.remove("active"); c.setAttribute("aria-expanded", "false"); c.querySelector(".state").textContent = "Open"; });
+    document.getElementById("projects").scrollIntoView({ block: "start" });
+  }
+  cards.forEach(c => c.addEventListener("click", e => { e.preventDefault(); open(c.getAttribute("href").slice(1), true); history.replaceState(null, "", c.getAttribute("href")); }));
+  document.querySelectorAll(".proj-close").forEach(b => b.addEventListener("click", () => { closeAll(); history.replaceState(null, "", "#projects"); }));
+  const h = location.hash.slice(1);
+  if (["creditiq", "experimentiq", "commerceiq"].includes(h)) open(h, false);
+})();
+
+/* ===== ASCII scatterplot animation =====
+   cluster -> scattered points -> scatterplot with a positive trend -> regression line -> scatter -> cluster, looping.
+   Pure canvas + requestAnimationFrame; pauses off-screen; static frame for reduced motion. */
+(function () {
+  const canvas = document.getElementById("ascii");
+  if (!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext("2d");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const CHARS_CLUSTER = "#%*#%", CHARS_PLOT = "x*+%#", CHARS_SCATTER = ".+.x.";
+  const LOOP = 15; // seconds
+  let W = 0, H = 0, cw = 7.4, ch = 13, pts = [], fit = null, running = false, start = performance.now(), raf = 0;
+
+  function rand(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+  function gauss(r) { let u = 0, v = 0; while (!u) u = r(); v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  function build() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const r = canvas.getBoundingClientRect();
+    W = r.width; H = r.height;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const fs = W < 600 ? 11 : 13;
+    ctx.font = fs + 'px "IBM Plex Mono", ui-monospace, monospace';
+    cw = ctx.measureText("x").width; ch = fs * 1.05;
+    const n = Math.round(clamp(W * H / 1100, 180, 520));
+    const R = rand(42);
+    pts = [];
+    for (let i = 0; i < n; i++) {
+      const cx = .56 + gauss(R) * .035, cy = .36 + gauss(R) * .035 * (W / H);
+      const sx = .04 + R() * .92, sy = .04 + R() * .66;
+      const px = .18 + R() * .74;
+      const py = clamp(.62 - .5 * (px - .18) / .74 + gauss(R) * .06, .06, .64);
+      pts.push({ c: [cx, cy], s: [sx, sy], p: [px, py], d: R() * .3, w: R() });
+    }
+    // ordinary least squares on the plotted points, so the line drawn is the real fit
+    let mx = 0, my = 0; pts.forEach(q => { mx += q.p[0]; my += q.p[1]; }); mx /= n; my /= n;
+    let sxy = 0, sxx = 0; pts.forEach(q => { sxy += (q.p[0] - mx) * (q.p[1] - my); sxx += (q.p[0] - mx) ** 2; });
+    const b = sxy / sxx; fit = { a: my - b * mx, b: b };
+  }
+
+  function lerp2(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; }
+  function snap(x, y) { return [Math.round(x * W / cw) * cw, Math.round(y * H / ch) * ch]; }
+
+  function draw(t) {
+    // phases (seconds): 0-1.5 cluster | 1.5-4 to scatter | 4-6.5 to plot | 6.5-10 plot + line | 10-12.5 to scatter | 12.5-15 to cluster
+    const ph = [[0, 1.5], [1.5, 4], [4, 6.5], [6.5, 10], [10, 12.5], [12.5, 15]];
+    let axes = 0, line = 0;
+    ctx.clearRect(0, 0, W, H);
+    for (const q of pts) {
+      let pos, set;
+      const local = (a, b) => ease(clamp(((t - a) / (b - a) - q.d) / (1 - .3), 0, 1));
+      if (t < ph[0][1]) { pos = q.c; set = CHARS_CLUSTER; }
+      else if (t < ph[1][1]) { const k = local(...ph[1]); pos = lerp2(q.c, q.s, k); set = k < .5 ? CHARS_CLUSTER : CHARS_SCATTER; }
+      else if (t < ph[2][1]) { const k = local(...ph[2]); pos = lerp2(q.s, q.p, k); set = k < .5 ? CHARS_SCATTER : CHARS_PLOT; }
+      else if (t < ph[3][1]) { pos = q.p; set = CHARS_PLOT; }
+      else if (t < ph[4][1]) { const k = local(...ph[4]); pos = lerp2(q.p, q.s, k); set = k < .5 ? CHARS_PLOT : CHARS_SCATTER; }
+      else { const k = local(...ph[5]); pos = lerp2(q.s, q.c, k); set = k < .5 ? CHARS_SCATTER : CHARS_CLUSTER; }
+      const [x, y] = snap(pos[0], pos[1]);
+      ctx.fillStyle = "rgba(0,0,0,.62)";
+      ctx.fillText(set[Math.floor(q.w * set.length)], x, y);
+    }
+    if (t >= ph[2][0] + 1.5 && t < ph[4][0] + .8) axes = clamp(Math.min((t - ph[2][0] - 1.5) / 1, (ph[4][0] + .8 - t) / .8), 0, 1);
+    if (t >= ph[3][0] && t < ph[4][0] + .4) line = clamp((t - ph[3][0]) / 1.6, 0, 1) * clamp((ph[4][0] + .4 - t) / .4, 0, 1);
+    drawAxes(axes); drawLine(line, t >= ph[3][0] + 1.6 ? 1 : clamp((t - ph[3][0]) / 1.6, 0, 1));
+  }
+
+  function drawAxes(a) {
+    if (a <= 0) return;
+    ctx.fillStyle = "rgba(0,0,0," + (.85 * a) + ")";
+    const x0 = .13, y0 = .68, x1 = .96, y1 = .04;
+    for (let y = y1; y <= y0; y += ch / H) { const [sx, sy] = snap(x0, y); ctx.fillText("|", sx, sy); }
+    for (let x = x0; x <= x1; x += cw / W) { const [sx, sy] = snap(x, y0); ctx.fillText("-", sx, sy); }
+    const [ox, oy] = snap(x0, y0); ctx.clearRect(ox - 1, oy - ch + 3, cw + 2, ch); ctx.fillText("+", ox, oy);
+    ctx.fillText(">", ...snap(x1, y0)); ctx.fillText("^", ...snap(x0, y1));
+  }
+
+  function drawLine(a, prog) {
+    if (a <= 0 || !fit) return;
+    const xs = .18, xe = .18 + .74 * prog;
+    ctx.fillStyle = "rgba(0,0,0," + a + ")";
+    const step = Math.min(cw / W, (ch / H) / Math.max(Math.abs(fit.b), 1e-6)) * .9;
+    const cells = new Map();
+    for (let x = xs; x <= xe; x += step) { const [sx, sy] = snap(x, fit.a + fit.b * x); cells.set(sx + "," + sy, [sx, sy]); }
+    cells.forEach(([sx, sy]) => ctx.clearRect(sx - cw, sy - ch + 2, cw * 3, ch + 2));
+    cells.forEach(([sx, sy]) => ctx.fillText("/", sx, sy));
+    if (prog >= 1) { const [lx, ly] = snap(.72, fit.a + fit.b * .9 - .05); ctx.clearRect(lx - 4, ly - ch + 2, cw * 12, ch + 4); ctx.fillText("y = a + bx", lx, ly); }
+  }
+
+  function frame(now) {
+    if (!running) return;
+    draw(((now - start) / 1000) % LOOP);
+    raf = requestAnimationFrame(frame);
+  }
+  function play() { if (running || reduce.matches) return; running = true; raf = requestAnimationFrame(frame); }
+  function stop() { running = false; cancelAnimationFrame(raf); }
+  function staticFrame() { draw(8.5); } // scatterplot with axes and fitted line
+
+  function init() {
+    build();
+    if (reduce.matches) { stop(); staticFrame(); } else { play(); }
+  }
+  let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { build(); if (!running) staticFrame(); }, 150); });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? play() : stop())).observe(canvas);
+  }
+  document.addEventListener("visibilitychange", () => document.hidden ? stop() : play());
+  reduce.addEventListener && reduce.addEventListener("change", init);
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(init);
+})();
+</script>
+</body>
+</html>
